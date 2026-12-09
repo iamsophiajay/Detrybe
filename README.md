@@ -27,7 +27,7 @@ All the text that changes often lives in `src/content/`:
 
 | File | What it holds |
 | --- | --- |
-| `programs.ts` | The 3 Master VA programs, prices, topics, flyers |
+| `programs.ts` | The 3 Master VA programs, prices, topics |
 | `stories.ts` | Student quotes and wins |
 | `posts.ts` | Blog articles |
 | `faqs.ts` | FAQ questions and answers |

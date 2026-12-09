@@ -1,11 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Program } from "@/content/programs";
 import { Prices } from "./ProgramCard";
 import { btnOutline, btnPrimary, card, chip } from "./ui";
 
-/** Program block with its flyer beside it, for the programs page. */
-export function ProgramFeature({ program, flip = false }: { program: Program; flip?: boolean }) {
+/** Full program block for the programs page. */
+export function ProgramFeature({ program }: { program: Program }) {
   const facts = [
     ["Duration", program.duration],
     ["Classes", program.schedule],
@@ -14,17 +13,6 @@ export function ProgramFeature({ program, flip = false }: { program: Program; fl
   ];
   return (
     <article className={`${card} grid overflow-hidden md:grid-cols-2`}>
-      {/* The flyer fills its half of the box; the dark blue matches the flyer's background */}
-      <div className={`flex items-center justify-center bg-[#16357a] ${flip ? "md:order-2" : ""}`}>
-        <Image
-          src={program.image.src}
-          alt={program.image.alt}
-          width={program.image.width}
-          height={program.image.height}
-          className="h-auto w-full"
-          sizes="(min-width: 768px) 50vw, 100vw"
-        />
-      </div>
       <div className="flex flex-col gap-3 p-5 md:p-8">
         <span className={`${chip} self-start bg-chip text-plum`}>{program.part} · with {program.tutor}</span>
         <h2 className="text-2xl leading-tight md:text-[30px]">{program.name}</h2>
@@ -46,6 +34,17 @@ export function ProgramFeature({ program, flip = false }: { program: Program; fl
             See full details
           </Link>
         </div>
+      </div>
+      <div className="flex flex-col gap-3 border-t border-line bg-mist p-5 md:border-l md:border-t-0 md:p-8">
+        <h3 className="text-lg">What you’ll learn</h3>
+        <ol className="flex flex-col gap-2.5">
+          {program.modules.map((m, i) => (
+            <li key={m} className="flex items-start gap-2.5 text-[15px] leading-snug">
+              <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-purple text-[13px] font-bold text-white">{i + 1}</span>
+              <span className="pt-0.5">{m}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     </article>
   );

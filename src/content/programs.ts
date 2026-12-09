@@ -23,7 +23,6 @@ export type Program = {
   prices: Record<CoachingPlan, number>;
   outcomes: string[];
   modules: string[];
-  image: { src: string; alt: string; width: number; height: number };
 };
 
 const shared = {
@@ -57,7 +56,6 @@ export const programs: Program[] = [
       "Project management tools",
       "Resume creation and revamping",
     ],
-    image: { src: "/images/flyer-va-foundations.jpg", alt: "Master VA with Dera flyer: Foundations course outline", width: 1080, height: 971 },
   },
   {
     ...shared,
@@ -79,7 +77,6 @@ export const programs: Program[] = [
       "Time zones explained",
       "Creating 2 international bank accounts",
     ],
-    image: { src: "/images/flyer-va-remote-jobs.jpg", alt: "Master VA with Dera flyer: Landing Remote Jobs course outline", width: 1080, height: 971 },
   },
   {
     ...shared,
@@ -101,7 +98,6 @@ export const programs: Program[] = [
       "The job market",
       "Writing winning bids and pitches",
     ],
-    image: { src: "/images/flyer-va-career.jpg", alt: "Master VA with Dera flyer: Growing Your Career course outline", width: 1080, height: 964 },
   },
 ];
 
