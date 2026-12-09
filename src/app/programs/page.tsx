@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/PageIntro";
 import { ProgramFeature } from "@/components/ProgramFeature";
-import { programs } from "@/content/programs";
-import { ProgramsList } from "./ProgramsList";
 import { container } from "@/components/ui";
+import { programs } from "@/content/programs";
 
 export const metadata: Metadata = {
   title: "Programs",
-  description: "Practical digital and soft-skills training, plus coaching and mentorship, for young women.",
+  description: "Master VA with Dera: online virtual assistant training in three parts, with general or personal coaching.",
 };
 
 export default function ProgramsPage() {
   return (
     <>
-      <PageIntro title="Programs" lead="Practical training plus coaching, so you leave with skills and confidence." />
-      <section className={`${container} py-8 md:py-14`}>
-        {/* One program: show it in full. Several: show the filterable list. */}
-        {programs.length > 1 ? <ProgramsList /> : programs.map((p) => <ProgramFeature key={p.slug} program={p} />)}
+      <PageIntro
+        title="Programs"
+        lead="Master VA with Dera, in three parts. Each runs online for 8 weeks, on Fridays, Saturdays and Sundays, and you start as soon as you register."
+      />
+      <section className={`${container} flex flex-col gap-6 py-8 md:gap-10 md:py-14`}>
+        {programs.map((p, i) => (
+          <ProgramFeature key={p.slug} program={p} flip={i % 2 === 1} />
+        ))}
       </section>
     </>
   );

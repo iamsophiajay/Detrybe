@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CircleIcon, NetworkPattern, PeopleIcon, ScreenIcon } from "@/components/icons";
-import { ProgramFeature } from "@/components/ProgramFeature";
+import { ProgramCard } from "@/components/ProgramCard";
 import { QuoteCard } from "@/components/QuoteCard";
 import { btnOutline, btnPrimary, btnWhatsApp, card, chip, container } from "@/components/ui";
 import { programs } from "@/content/programs";
@@ -85,16 +85,18 @@ export default function HomePage() {
       <section className="bg-mist">
         <div className={`${container} flex flex-col gap-4 py-10 md:gap-8 md:py-[72px]`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-[22px] md:text-[38px]">{programs.length > 1 ? "Programs" : "Our program"}</h2>
+            <h2 className="text-[22px] md:text-[38px]">Our programs</h2>
             {programs.length > 1 && (
               <Link href="/programs" className="font-semibold text-purple hover:text-plum md:text-[17px]">
                 See all programs <span aria-hidden="true">→</span>
               </Link>
             )}
           </div>
-          {programs.map((p) => (
-            <ProgramFeature key={p.slug} program={p} />
-          ))}
+          <div className="grid gap-4 md:grid-cols-3 md:gap-6">
+            {programs.map((p) => (
+              <ProgramCard key={p.slug} program={p} />
+            ))}
+          </div>
         </div>
       </section>
 

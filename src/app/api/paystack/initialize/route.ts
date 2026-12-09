@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { applicationSchema } from "@/lib/application";
 import { initializeTransaction, newReference, paystackConfigured } from "@/lib/paystack";
-import { getProgram } from "@/content/programs";
+import { coachingPlans, getProgram } from "@/content/programs";
 
 // Starts a Paystack payment for an application.
 // The amount is worked out here from the program, never taken from the browser.
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   const program = getProgram(app.programSlug);
   if (!program) return NextResponse.json({ error: "That program wasn’t found." }, { status: 400 });
 
-  const naira = app.plan === "full" ? program.fee : program.deposit;
+  const naira = program.prices[app.plan];
   if (!naira || naira <= 0) {
     return NextResponse.json({ error: "Fees for this program aren’t published yet. Please contact us." }, { status: 400 });
   }
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
         custom_fields: [
           { display_name: "Name", variable_name: "full_name", value: app.fullName },
           { display_name: "Program", variable_name: "program", value: program.name },
-          { display_name: "Plan", variable_name: "plan", value: app.plan },
+          { display_name: "Coaching", variable_name: "plan", value: coachingPlans[app.plan].label },
           { display_name: "WhatsApp", variable_name: "phone", value: app.phone },
         ],
       },

@@ -27,8 +27,8 @@ All the text that changes often lives in `src/content/`:
 
 | File | What it holds |
 | --- | --- |
-| `programs.ts` | Programs, fees, deposits, dates, modules |
-| `stories.ts` | Graduate quotes on the home and stories pages |
+| `programs.ts` | The 3 Master VA programs, prices, topics, flyers |
+| `stories.ts` | Student quotes and wins |
 | `posts.ts` | Blog articles |
 | `faqs.ts` | FAQ questions and answers |
 | `site.ts` | Name, Instagram, menu links |
@@ -57,7 +57,7 @@ Never commit `.env.local`. It is already in `.gitignore`.
 
 ## Turning on Paystack later
 
-1. Add the program’s `fee` and `deposit` in `src/content/programs.ts`.
+1. Check the prices in `src/content/programs.ts` (general ₦30,000, personal ₦45,000).
 2. In Vercel add `PAYSTACK_SECRET_KEY` and set `NEXT_PUBLIC_PAYMENTS_ENABLED=true`.
 3. Redeploy. The apply form then gets a 4th step to pay.
 

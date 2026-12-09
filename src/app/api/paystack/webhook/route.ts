@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
   const m = (tx.metadata ?? {}) as Record<string, string>;
   const firstName = String(m.full_name ?? "").split(" ")[0] || "there";
   const amount = formatNaira(tx.amount / 100);
-  const planLabel = m.plan === "full" ? "full fee" : "deposit";
+  const planLabel = m.plan === "personal" ? "personal coaching fee" : "general coaching fee";
 
   // Note: Paystack may send the same event more than once. Once a database is
   // added, store the reference and skip events already handled.

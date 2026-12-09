@@ -4,9 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckIcon } from "@/components/icons";
 import { btnPrimary, chip, container } from "@/components/ui";
-import { categoryStyle, getProgram, programs } from "@/content/programs";
+import { Prices } from "@/components/ProgramCard";
+import { categoryStyle, getProgram, programFaqs, programs } from "@/content/programs";
 import { formatNaira } from "@/content/site";
-import mentoring from "../../../../public/images/mentoring.jpg";
 
 export function generateStaticParams() {
   return programs.map((p) => ({ slug: p.slug }));
@@ -33,7 +33,7 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
     ["Duration", program.duration],
     ["Classes", program.schedule],
     ["Format", program.format],
-    ["Start", program.nextCohort],
+    ["Start", program.start],
   ];
 
   return (
@@ -45,14 +45,12 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
       </div>
 
       <section className={`${container} grid gap-8 pb-28 md:grid-cols-2 md:gap-12 md:pb-20`}>
-        {program.image ? (
-          <Image src={program.image.src} alt={program.image.alt} width={program.image.width} height={program.image.height} className="w-full rounded-2xl md:rounded-3xl" preload sizes="(min-width: 768px) 50vw, 100vw" />
-        ) : (
-          <Image src={mentoring} alt="Women in a mentoring session" className="-mx-5 h-[180px] w-[calc(100%+2.5rem)] max-w-none object-cover md:mx-0 md:h-full md:max-h-[460px] md:w-full md:rounded-3xl" preload sizes="(min-width: 768px) 50vw, 100vw" />
-        )}
+        <div className="flex items-center justify-center self-start overflow-hidden rounded-2xl bg-[#16357a] md:rounded-3xl">
+          <Image src={program.image.src} alt={program.image.alt} width={program.image.width} height={program.image.height} className="h-auto w-full" preload sizes="(min-width: 768px) 50vw, 100vw" />
+        </div>
 
         <div className="flex flex-col gap-3">
-          <span className={`${chip} self-start ${categoryStyle[program.category]}`}>{program.category}</span>
+          <span className={`${chip} self-start ${categoryStyle[program.category]}`}>{program.part} · with {program.tutor}</span>
           <h1 className="text-[26px] leading-tight md:text-[40px]">{program.name}</h1>
           <p className="text-[15px] leading-relaxed text-[#3E3650] md:text-lg">{program.summary}</p>
           <dl className="mt-1 grid grid-cols-2 gap-2.5">
@@ -63,6 +61,7 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
               </div>
             ))}
           </dl>
+          <Prices program={program} />
           <p className="mt-2 font-semibold text-plum">By the end you’ll be able to:</p>
           <ul className="flex flex-col gap-2">
             {program.outcomes.map((o) => (
@@ -76,7 +75,6 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
             <Link href={`/apply?program=${program.slug}`} className={btnPrimary}>
               Apply for this program
             </Link>
-            <span className="text-muted">{program.fee ? `Fee: ${formatNaira(program.fee)}` : program.nextCohort}</span>
           </div>
         </div>
 
@@ -103,9 +101,9 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
 
         <div className="flex flex-col gap-2.5">
           <h2 className="text-[19px] md:text-2xl">Questions</h2>
-          {program.faqs.map((f) => (
+          {programFaqs.map((f) => (
             <details key={f.q} className="group rounded-xl border border-line bg-white px-3.5 open:bg-[#FAF9FF]">
-              <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-[15px]">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-2 text-[15px]">
                 {f.q}
                 <span aria-hidden="true" className="text-xl text-purple group-open:rotate-45">+</span>
               </summary>
@@ -119,7 +117,7 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
       <div className="fixed inset-x-0 bottom-0 z-20 flex items-center gap-3 border-t border-[#EEE9F7] bg-white px-4 py-3 pr-20 md:hidden">
         <div className="flex-1">
           <p className="text-xs text-muted">{program.duration} · {program.format}</p>
-          <p className="font-semibold text-plum">{program.fee ? formatNaira(program.fee) : program.nextCohort}</p>
+          <p className="font-semibold text-plum">From {formatNaira(program.prices.general)}</p>
         </div>
         <Link href={`/apply?program=${program.slug}`} className={btnPrimary}>
           Apply
