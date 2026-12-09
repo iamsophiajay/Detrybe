@@ -1,5 +1,4 @@
 // Blog posts. Each post's body is a list of paragraphs.
-// TO DO before launch: replace these placeholders with real articles.
 
 export type PostTopic = "Careers" | "Confidence" | "Money";
 
@@ -16,36 +15,8 @@ export type Post = {
 
 export const topics: PostTopic[] = ["Careers", "Confidence", "Money"];
 
-export const posts: Post[] = [
-  {
-    slug: "first-article",
-    title: "[Featured article title]",
-    topic: "Careers",
-    date: "2026-12-01",
-    readMinutes: 5,
-    excerpt: "[One or two lines that make her want to read on.]",
-    body: ["[Article paragraph 1]", "[Article paragraph 2]"],
-    featured: true,
-  },
-  {
-    slug: "second-article",
-    title: "[Article title]",
-    topic: "Confidence",
-    date: "2026-11-20",
-    readMinutes: 4,
-    excerpt: "[Short summary]",
-    body: ["[Article paragraph 1]"],
-  },
-  {
-    slug: "third-article",
-    title: "[Article title]",
-    topic: "Money",
-    date: "2026-11-10",
-    readMinutes: 3,
-    excerpt: "[Short summary]",
-    body: ["[Article paragraph 1]"],
-  },
-];
+// Add articles here and the "Blog" page and menu link appear.
+export const posts: Post[] = [];
 
 export function getPost(slug: string) {
   return posts.find((p) => p.slug === slug);

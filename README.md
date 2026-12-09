@@ -33,7 +33,11 @@ All the text that changes often lives in `src/content/`:
 | `faqs.ts` | FAQ questions and answers |
 | `site.ts` | Name, Instagram, menu links |
 
-**Before launch:** replace every `[bracketed]` placeholder. While a program’s `fee` or `deposit` is `null`, the site shows “Fee coming soon” and online payment for it stays off.
+Graduate stories and blog posts are empty for now. The Stories and Blog pages and menu links appear once you add some.
+
+## How applications work right now
+
+Until Paystack is set up, the apply form ends by opening **WhatsApp** (0815 872 3851) or **email** (detrybeacademy@gmail.com) with the application already written out. The applicant just presses send. The contact form works the same way.
 
 ## Settings (environment variables)
 
@@ -42,15 +46,22 @@ See `.env.example` for the full list. Add them in Vercel under **Project → Set
 | Name | Needed for |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Your live address, e.g. `https://detrybeacademy.com` |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp buttons (digits only, with country code) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Email shown on the contact page |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional. WhatsApp buttons (defaults to 2348158723851) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Optional. Email shown on the site (defaults to detrybeacademy@gmail.com) |
+| `NEXT_PUBLIC_PAYMENTS_ENABLED` | Set to `true` to turn on Paystack payments |
 | `PAYSTACK_SECRET_KEY` | Taking payments |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `ADMIN_EMAIL` | Receipts, new-application alerts, contact form |
 | `MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID` | Newsletter sign-up (optional) |
 
 Never commit `.env.local`. It is already in `.gitignore`.
 
-## How payment works
+## Turning on Paystack later
+
+1. Add the program’s `fee` and `deposit` in `src/content/programs.ts`.
+2. In Vercel add `PAYSTACK_SECRET_KEY` and set `NEXT_PUBLIC_PAYMENTS_ENABLED=true`.
+3. Redeploy. The apply form then gets a 4th step to pay.
+
+## How payment works (once turned on)
 
 1. The visitor fills in the apply form (`/apply`).
 2. The server works out the amount from `programs.ts` and starts a Paystack payment (`/api/paystack/initialize`). The browser never decides the price.

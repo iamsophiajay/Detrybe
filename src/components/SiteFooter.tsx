@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { posts } from "@/content/posts";
 import { site, whatsappLink } from "@/content/site";
+import { stories } from "@/content/stories";
 import { container } from "./ui";
 
 export function SiteFooter() {
@@ -13,15 +15,18 @@ export function SiteFooter() {
             A tech hub helping young women reclaim their voice, their time and their financial freedom.
           </p>
         </div>
-        <FooterCol title="Academy" links={[["/about", "About"], ["/programs", "Programs"], ["/stories", "Success stories"]]} />
-        <FooterCol title="Help" links={[["/faq", "FAQ"], ["/blog", "Blog"], ["/contact", "Contact"]]} />
+        <FooterCol title="Academy" links={[["/about", "About"], ["/programs", "Programs"], ...(stories.length ? ([["/stories", "Success stories"]] as [string, string][]) : [])]} />
+        <FooterCol title="Help" links={[["/faq", "FAQ"], ...(posts.length ? ([["/blog", "Blog"]] as [string, string][]) : []), ["/contact", "Contact"]]} />
         <div className="flex flex-col gap-2.5 text-[15px] text-[#E2DCF5]">
           <p className="font-semibold text-lavender">Follow</p>
           <a href={site.instagramUrl} className="hover:text-white">
             Instagram {site.instagramHandle}
           </a>
           <a href={whatsappLink()} className="hover:text-white">
-            WhatsApp
+            WhatsApp {site.phoneDisplay}
+          </a>
+          <a href={`mailto:${site.contactEmail}`} className="hover:text-white">
+            {site.contactEmail}
           </a>
         </div>
       </div>

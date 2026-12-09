@@ -17,11 +17,15 @@ export default function ContactPage() {
         <div className="grid grid-cols-2 gap-2.5 self-start md:grid-cols-1 md:gap-3">
           <a href={whatsappLink()} className="flex flex-col gap-1 rounded-xl bg-[#E8F6EE] p-3 text-[#14532D] md:p-5">
             <span className="font-semibold">WhatsApp</span>
-            <span className="text-[13px]">Fastest reply</span>
+            <span className="text-[13px]">{site.phoneDisplay}</span>
           </a>
           <a href={site.instagramUrl} className="flex flex-col gap-1 rounded-xl bg-[#FFF0F7] p-3 text-[#7A1048] md:p-5">
             <span className="font-semibold">Instagram</span>
             <span className="text-[13px]">{site.instagramHandle}</span>
+          </a>
+          <a href={`tel:+${site.whatsappNumber}`} className="flex flex-col gap-1 rounded-xl bg-tint p-3 text-plum md:p-5">
+            <span className="font-semibold">Call us</span>
+            <span className="text-[13px]">{site.phoneDisplay}</span>
           </a>
           {site.contactEmail && (
             <a href={`mailto:${site.contactEmail}`} className="col-span-2 flex flex-col gap-1 rounded-xl bg-tint p-3 text-plum md:col-span-1 md:p-5">

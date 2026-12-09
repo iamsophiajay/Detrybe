@@ -22,6 +22,8 @@ export function BlogList() {
   const featured = shown.find((p) => p.featured) ?? shown[0];
   const rest = shown.filter((p) => p !== featured);
 
+  if (posts.length === 0) return <p className="rounded-2xl bg-tint p-5 text-plum">Articles are coming soon.</p>;
+
   return (
     <div className="flex flex-col gap-5">
       <label className="flex h-11 items-center gap-2 rounded-[10px] border border-field px-3 text-muted focus-within:border-purple md:max-w-md">
