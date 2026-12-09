@@ -6,10 +6,9 @@ import { QuoteCard } from "@/components/QuoteCard";
 import { btnOutline, btnPrimary, btnWhatsApp, card, chip, container } from "@/components/ui";
 import { programs } from "@/content/programs";
 import { site, whatsappLink } from "@/content/site";
-import { stories } from "@/content/stories";
+import { stories, videos } from "@/content/stories";
 import { values } from "@/content/values";
 import hero from "../../public/images/hero-laptop.jpg";
-import mentoring from "../../public/images/mentoring.jpg";
 
 const offers = [
   { title: "Digital skills training", text: "Hands-on courses that build income-generating digital and soft skills.", Icon: ScreenIcon, tint: "bg-chip text-purple" },
@@ -136,7 +135,14 @@ export default function HomePage() {
       {/* Story: shows once stories are added in src/content/stories.ts */}
       {stories[0] && (
       <section className={`${container} flex flex-wrap items-center gap-8 py-12 md:gap-12 md:py-20`}>
-        <Image src={mentoring} alt="Women in a mentoring session" className="hidden h-[340px] min-w-0 flex-[1_1_380px] rounded-3xl object-cover md:block" sizes="50vw" />
+        {videos[0] && (
+          <figure className="mx-auto w-full max-w-[320px] shrink-0 overflow-hidden rounded-3xl bg-night">
+            <video controls playsInline preload="none" poster={videos[0].poster} className="aspect-[9/16] w-full object-contain" aria-label={`Video testimonial from ${videos[0].name}`}>
+              <source src={videos[0].src} type="video/mp4" />
+            </video>
+            <figcaption className="px-4 py-3 text-sm font-semibold text-white">{videos[0].name} · {videos[0].label}</figcaption>
+          </figure>
+        )}
         <div className="flex flex-[1_1_420px] flex-col gap-4">
           <h2 className="text-[22px] md:text-[38px]">From silence to voice</h2>
           <QuoteCard story={stories[0]} large />
