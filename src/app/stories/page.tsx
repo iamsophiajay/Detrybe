@@ -80,17 +80,14 @@ export default function StoriesPage() {
             <>
               <h2 className="mt-2 text-[22px] md:text-[32px]">The receipts</h2>
               <p className="-mt-2 text-[15px] text-muted">Real messages and offers our students shared with us.</p>
-              <div className="columns-2 gap-3 md:columns-4 md:gap-4">
+              <div className="columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4">
                 {proofShots.map((p) => (
-                  <Image
-                    key={p.src}
-                    src={p.src}
-                    alt={p.alt}
-                    width={p.width}
-                    height={p.height}
-                    className="mb-3 w-full break-inside-avoid rounded-xl border border-line md:mb-4"
-                    sizes="(min-width: 768px) 25vw, 50vw"
-                  />
+                  <figure key={p.src} className="mb-3 break-inside-avoid overflow-hidden rounded-xl border border-line bg-white md:mb-4">
+                    <a href={p.src} target="_blank" rel="noopener" aria-label={`Open full size: ${p.alt}`}>
+                      <Image src={p.src} alt={p.alt} width={p.width} height={p.height} className="w-full" sizes="(min-width: 768px) 25vw, 50vw" />
+                    </a>
+                    <figcaption className="px-3 py-2 text-[13px] font-semibold text-plum">{p.caption}</figcaption>
+                  </figure>
                 ))}
               </div>
             </>
