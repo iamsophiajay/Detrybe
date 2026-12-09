@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navLinks, site, whatsappLink } from "@/content/site";
 import { CloseIcon, MenuIcon } from "./icons";
-import { btnPrimary, btnWhatsApp, container } from "./ui";
+import { btnLight, btnPrimary, btnWhatsApp, container } from "./ui";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -21,7 +21,7 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EEE9F7] bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#EEE9F7] bg-white">
       <div className={`${container} flex h-14 items-center justify-between gap-4 md:h-20`}>
         <Link href="/" aria-label={`${site.name} home`} className="shrink-0">
           <Image src="/images/logo.png" alt={site.shortName} width={729} height={129} className="h-6 w-auto md:h-8" preload />
@@ -53,7 +53,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50 flex flex-col bg-plum text-white lg:hidden">
+        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50 flex h-dvh flex-col overflow-y-auto bg-plum text-white lg:hidden">
           <div className="flex h-14 items-center justify-between px-5">
             <Image src="/images/logo-white.png" alt={site.shortName} width={729} height={129} className="h-6 w-auto" />
             <button type="button" onClick={close} className="flex size-11 items-center justify-center" aria-label="Close menu">
@@ -71,7 +71,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="mt-auto flex flex-col gap-2.5 px-5 pb-6 pt-2">
-            <Link href="/apply" onClick={close} className={`${btnPrimary} bg-white text-plum hover:bg-tint`}>
+            <Link href="/apply" onClick={close} className={btnLight}>
               Apply now
             </Link>
             <a href={whatsappLink()} className={btnWhatsApp}>

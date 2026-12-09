@@ -3,6 +3,14 @@
 export const btnPrimary =
   "inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-plum px-6 text-base font-semibold text-white transition hover:bg-purple disabled:cursor-not-allowed disabled:opacity-50";
 
+/** White button for dark purple backgrounds. */
+export const btnLight =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-base font-semibold text-plum transition hover:bg-tint";
+
+/** Outline button for dark purple backgrounds. */
+export const btnGhostLight =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-xl border-[1.5px] border-lavender bg-transparent px-6 text-base font-semibold text-white transition hover:bg-white/10";
+
 export const btnOutline =
   "inline-flex h-12 items-center justify-center gap-2 rounded-xl border-[1.5px] border-purple bg-white px-6 text-base font-semibold text-plum transition hover:bg-tint";
 

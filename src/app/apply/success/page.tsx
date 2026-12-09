@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CheckIcon } from "@/components/icons";
-import { btnPrimary, btnWhatsApp } from "@/components/ui";
+import { btnGhostLight, btnLight, btnWhatsApp } from "@/components/ui";
 import { formatNaira, whatsappLink } from "@/content/site";
 import { paystackConfigured, verifyTransaction } from "@/lib/paystack";
 
@@ -41,7 +41,7 @@ async function Result({ searchParams }: { searchParams: PageProps<"/apply/succes
           <a href={whatsappLink(`Hi De’trybe, I paid but couldn’t confirm. Reference: ${reference ?? "n/a"}`)} className={btnWhatsApp}>
             Message us on WhatsApp
           </a>
-          <Link href="/apply" className={`${btnPrimary} border-[1.5px] border-lavender bg-transparent`}>
+          <Link href="/apply" className={btnGhostLight}>
             Try again
           </Link>
         </div>
@@ -75,10 +75,10 @@ async function Result({ searchParams }: { searchParams: PageProps<"/apply/succes
         </ol>
       </div>
       <div className="flex flex-col gap-2.5">
-        <a href={whatsappLink(`Hi De’trybe, I just enrolled (ref ${tx.reference}). Please add me to the community.`)} className={`${btnPrimary} bg-white text-plum hover:bg-tint`}>
+        <a href={whatsappLink(`Hi De’trybe, I just enrolled (ref ${tx.reference}). Please add me to the community.`)} className={btnLight}>
           Join the community
         </a>
-        <Link href="/" className={`${btnPrimary} border-[1.5px] border-lavender bg-transparent`}>
+        <Link href="/" className={btnGhostLight}>
           Back to home
         </Link>
       </div>
