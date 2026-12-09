@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, CheckIcon, LockIcon } from "@/components/icons";
-import { btnOutline, btnPrimary, btnWhatsApp, card, fieldInput, fieldLabel } from "@/components/ui";
+import { btnGhostLight, btnOutline, btnPrimary, btnWhatsApp, card, fieldInput, fieldLabel } from "@/components/ui";
 import { ageRanges, applicationSchema, levels, type Application } from "@/lib/application";
 import { coachingPlans, getProgram, programs, type CoachingPlan } from "@/content/programs";
 import { formatNaira, mailtoLink, site, whatsappLink } from "@/content/site";
@@ -135,7 +135,7 @@ export function ApplyForm() {
           <a href={whatsappLink(summary)} target="_blank" rel="noopener" className={btnWhatsApp}>
             Open WhatsApp again
           </a>
-          <a href={mailtoLink(`Application: ${program?.name ?? "De’trybe Academy"}`, summary)} className={`${btnPrimary} border-[1.5px] border-lavender bg-transparent`}>
+          <a href={mailtoLink(`Application: ${program?.name ?? "De’trybe Academy"}`, summary)} className={btnGhostLight}>
             Send by email instead
           </a>
           <Link href="/" className="mt-1 text-sm text-lavender underline">
