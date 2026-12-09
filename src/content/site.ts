@@ -10,8 +10,8 @@ export const site = {
   description:
     "Coaching, mentorship, community and practical digital skills for young women, whatever their background.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  instagramHandle: "@de_trybe",
-  instagramUrl: "https://www.instagram.com/de_trybe",
+  instagramHandle: "@detrybeacademy",
+  instagramUrl: "https://www.instagram.com/detrybeacademy",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348158723851",
   phoneDisplay: "0815 872 3851",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "detrybeacademy@gmail.com",

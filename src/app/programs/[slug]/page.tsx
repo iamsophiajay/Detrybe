@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckIcon } from "@/components/icons";
@@ -45,10 +44,6 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
       </div>
 
       <section className={`${container} grid gap-8 pb-28 md:grid-cols-2 md:gap-12 md:pb-20`}>
-        <div className="flex items-center justify-center self-start overflow-hidden rounded-2xl bg-[#16357a] md:rounded-3xl">
-          <Image src={program.image.src} alt={program.image.alt} width={program.image.width} height={program.image.height} className="h-auto w-full" preload sizes="(min-width: 768px) 50vw, 100vw" />
-        </div>
-
         <div className="flex flex-col gap-3">
           <span className={`${chip} self-start ${categoryStyle[program.category]}`}>{program.part} · with {program.tutor}</span>
           <h1 className="text-[26px] leading-tight md:text-[40px]">{program.name}</h1>

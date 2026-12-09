@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   const key = process.env.MAILCHIMP_API_KEY;
   const list = process.env.MAILCHIMP_AUDIENCE_ID;
   if (!key || !list) {
-    return NextResponse.json({ error: "Sign-up isn’t open yet. Follow us on Instagram @de_trybe for now." }, { status: 503 });
+    return NextResponse.json({ error: "Sign-up isn’t open yet. Follow us on Instagram @detrybeacademy for now." }, { status: 503 });
   }
 
   const email = parsed.data.email.toLowerCase();

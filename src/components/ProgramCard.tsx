@@ -39,7 +39,7 @@ export function ProgramCard({ program }: { program: Program }) {
 /** The two coaching prices side by side. */
 export function Prices({ program }: { program: Program }) {
   return (
-    <dl className="grid grid-cols-2 gap-2">
+    <dl className="grid grid-cols-2 gap-2 md:max-w-md">
       {(Object.keys(coachingPlans) as CoachingPlan[]).map((plan) => (
         <div key={plan} className="rounded-xl bg-tint p-3">
           <dt className="text-xs text-muted">{coachingPlans[plan].label}</dt>
