@@ -6,7 +6,8 @@ import { btnPrimary } from "@/components/ui";
 import { formatDate, getPost, posts } from "@/content/posts";
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+  // Cache Components needs at least one entry; the placeholder shows the 404 page.
+  return posts.length ? posts.map((p) => ({ slug: p.slug })) : [{ slug: "__none__" }];
 }
 
 export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promise<Metadata> {

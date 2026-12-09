@@ -31,9 +31,9 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
 
   const facts = [
     ["Duration", program.duration],
+    ["Classes", program.schedule],
     ["Format", program.format],
-    ["Next cohort", program.nextCohort],
-    ["Fee", program.fee ? formatNaira(program.fee) : "Coming soon"],
+    ["Start", program.nextCohort],
   ];
 
   return (
@@ -45,7 +45,11 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
       </div>
 
       <section className={`${container} grid gap-8 pb-28 md:grid-cols-2 md:gap-12 md:pb-20`}>
-        <Image src={mentoring} alt="Women in a mentoring session" className="-mx-5 h-[180px] w-[calc(100%+2.5rem)] max-w-none object-cover md:mx-0 md:h-full md:max-h-[460px] md:w-full md:rounded-3xl" preload sizes="(min-width: 768px) 50vw, 100vw" />
+        {program.image ? (
+          <Image src={program.image.src} alt={program.image.alt} width={program.image.width} height={program.image.height} className="w-full rounded-2xl md:rounded-3xl" preload sizes="(min-width: 768px) 50vw, 100vw" />
+        ) : (
+          <Image src={mentoring} alt="Women in a mentoring session" className="-mx-5 h-[180px] w-[calc(100%+2.5rem)] max-w-none object-cover md:mx-0 md:h-full md:max-h-[460px] md:w-full md:rounded-3xl" preload sizes="(min-width: 768px) 50vw, 100vw" />
+        )}
 
         <div className="flex flex-col gap-3">
           <span className={`${chip} self-start ${categoryStyle[program.category]}`}>{program.category}</span>
@@ -59,19 +63,28 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
               </div>
             ))}
           </dl>
+          <p className="mt-2 font-semibold text-plum">By the end you’ll be able to:</p>
+          <ul className="flex flex-col gap-2">
+            {program.outcomes.map((o) => (
+              <li key={o} className="flex gap-2.5 text-[15px] leading-snug">
+                <CheckIcon className="mt-0.5 size-5 shrink-0 text-purple" />
+                {o}
+              </li>
+            ))}
+          </ul>
           <div className="mt-3 hidden items-center gap-4 md:flex">
             <Link href={`/apply?program=${program.slug}`} className={btnPrimary}>
               Apply for this program
             </Link>
-            {program.deposit && <span className="text-muted">Deposit from {formatNaira(program.deposit)}</span>}
+            <span className="text-muted">{program.fee ? `Fee: ${formatNaira(program.fee)}` : program.nextCohort}</span>
           </div>
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="text-[19px] md:text-2xl">What you’ll learn</h2>
+          <h2 className="text-[19px] md:text-2xl">Course outline</h2>
           <ol className="flex flex-col gap-2">
             {program.modules.map((m, i) => (
-              <li key={m} className="flex items-center gap-2.5 text-[15px]">
+              <li key={m} className="flex items-start gap-2.5 text-[15px] leading-snug">
                 <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-purple text-[13px] font-bold text-white">{i + 1}</span>
                 {m}
               </li>
@@ -105,8 +118,8 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
       {/* Pinned apply bar on phones */}
       <div className="fixed inset-x-0 bottom-0 z-20 flex items-center gap-3 border-t border-[#EEE9F7] bg-white px-4 py-3 pr-20 md:hidden">
         <div className="flex-1">
-          <p className="text-xs text-muted">{program.deposit ? "Deposit from" : "Fee"}</p>
-          <p className="font-semibold text-plum">{program.deposit ? formatNaira(program.deposit) : "Coming soon"}</p>
+          <p className="text-xs text-muted">{program.duration} · {program.format}</p>
+          <p className="font-semibold text-plum">{program.fee ? formatNaira(program.fee) : program.nextCohort}</p>
         </div>
         <Link href={`/apply?program=${program.slug}`} className={btnPrimary}>
           Apply

@@ -15,8 +15,7 @@ export default function StoriesPage() {
     <>
       <PageIntro title="Success stories" lead="From silence to voice: what changed for women who joined the tribe." />
       <section className={`${container} flex flex-col gap-5 py-8 md:gap-8 md:py-14`}>
-        {/* TO DO: swap this box for a graduate video embed when one is ready */}
-        <div className="flex h-[170px] items-center justify-center rounded-2xl bg-chip text-sm text-plum md:h-[360px]">Graduate video coming soon</div>
+        {stories.length === 0 && <p className="rounded-2xl bg-tint p-5 text-plum">Graduate stories are coming soon.</p>}
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           {stories.map((s, i) => (
             <QuoteCard key={i} story={s} tone={i % 2 ? "pink" : "purple"} />

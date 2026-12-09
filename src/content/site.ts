@@ -1,6 +1,9 @@
 // Site-wide settings. Contact details come from environment variables so they
 // can change on Vercel without a code change (see .env.example).
 
+import { posts } from "./posts";
+import { stories } from "./stories";
+
 export const site = {
   name: "De’trybe Academy",
   shortName: "De’trybe",
@@ -9,16 +12,19 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   instagramHandle: "@de_trybe",
   instagramUrl: "https://www.instagram.com/de_trybe",
-  instagramFollowers: "954k+",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348158723851",
+  phoneDisplay: "0815 872 3851",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "detrybeacademy@gmail.com",
+  // Turn on once Paystack keys and program fees are in place.
+  paymentsEnabled: process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true",
 };
 
+// Stories and Blog only show in the menu once they have content.
 export const navLinks = [
   { href: "/about", label: "About" },
   { href: "/programs", label: "Programs" },
-  { href: "/stories", label: "Success stories" },
-  { href: "/blog", label: "Blog" },
+  ...(stories.length ? [{ href: "/stories", label: "Success stories" }] : []),
+  ...(posts.length ? [{ href: "/blog", label: "Blog" }] : []),
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
@@ -28,6 +34,11 @@ export function whatsappLink(message = "Hi De’trybe, I have a question.") {
   const digits = site.whatsappNumber.replace(/\D/g, "");
   if (!digits) return "/contact";
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+/** Email link with a subject and message filled in. */
+export function mailtoLink(subject: string, body = "") {
+  return `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function formatNaira(amount: number) {

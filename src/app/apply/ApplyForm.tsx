@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { ArrowLeft, LockIcon } from "@/components/icons";
-import { btnPrimary, btnWhatsApp, card, fieldInput, fieldLabel } from "@/components/ui";
+import { ArrowLeft, CheckIcon, LockIcon } from "@/components/icons";
+import { btnOutline, btnPrimary, btnWhatsApp, card, fieldInput, fieldLabel } from "@/components/ui";
 import { ageRanges, applicationSchema, levels, type Application } from "@/lib/application";
 import { getProgram, programs } from "@/content/programs";
-import { formatNaira, whatsappLink } from "@/content/site";
+import { formatNaira, mailtoLink, site, whatsappLink } from "@/content/site";
 
 type Form = Omit<Application, "agreeTerms" | "ageRange" | "level"> & {
   agreeTerms: boolean;
@@ -31,6 +31,7 @@ export function ApplyForm() {
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [submitError, setSubmitError] = useState("");
   const [paying, setPaying] = useState(false);
+  const [sent, setSent] = useState(false);
   const [form, setForm] = useState<Form>({
     programSlug: initialProgram,
     fullName: "",
@@ -93,6 +94,57 @@ export function ApplyForm() {
 
   const amountToday = program ? (form.plan === "full" ? program.fee : program.deposit) : null;
   const feesReady = Boolean(program?.fee && program?.deposit);
+  // Until Paystack is switched on, applications are sent by WhatsApp or email.
+  const paymentsOn = site.paymentsEnabled && feesReady;
+  const totalSteps = paymentsOn ? 4 : 3;
+
+  const summary = [
+    `New application: ${program?.name ?? ""}`,
+    "",
+    `Name: ${form.fullName}`,
+    `Email: ${form.email}`,
+    `WhatsApp: ${form.phone}`,
+    `Country: ${form.country}`,
+    `Age: ${form.ageRange}`,
+    `Starting point: ${form.level}`,
+    `CV / portfolio: ${form.cvLink || "not added"}`,
+    `Newsletter: ${form.marketingOptIn ? "yes" : "no"}`,
+    "",
+    `Why I want to join: ${form.reason}`,
+  ].join("\n");
+
+  function send(via: "whatsapp" | "email") {
+    if (!validateStep()) return;
+    const url = via === "whatsapp" ? whatsappLink(summary) : mailtoLink(`Application: ${program?.name ?? "De’trybe Academy"}`, summary);
+    window.open(url, "_blank", "noopener");
+    setSent(true);
+    window.scrollTo({ top: 0 });
+  }
+
+  if (sent) {
+    return (
+      <div className="flex flex-col items-center gap-4 rounded-3xl bg-plum px-5 py-10 text-center text-white">
+        <div className="flex size-[76px] items-center justify-center rounded-full bg-white text-plum">
+          <CheckIcon className="size-9" />
+        </div>
+        <h1 className="text-[26px] leading-tight text-white">Almost done, {form.fullName.split(" ")[0]}!</h1>
+        <p className="leading-relaxed text-[#E2DCF5]">
+          Press <strong>send</strong> in the message that opened. We’ll reply with your fee and how to start. You start as soon as you register.
+        </p>
+        <div className="mt-2 flex w-full flex-col gap-2.5">
+          <a href={whatsappLink(summary)} target="_blank" rel="noopener" className={btnWhatsApp}>
+            Open WhatsApp again
+          </a>
+          <a href={mailtoLink(`Application: ${program?.name ?? "De’trybe Academy"}`, summary)} className={`${btnPrimary} border-[1.5px] border-lavender bg-transparent`}>
+            Send by email instead
+          </a>
+          <Link href="/" className="mt-1 text-sm text-lavender underline">
+            Back to home
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -106,12 +158,12 @@ export function ApplyForm() {
             <ArrowLeft className="size-[22px]" />
           </button>
         )}
-        <p className="text-[15px] font-semibold text-plum">Apply · Step {step + 1} of 4</p>
+        <p className="text-[15px] font-semibold text-plum">Apply · Step {step + 1} of {totalSteps}</p>
         <span className="w-11" />
       </div>
 
-      <div className="grid grid-cols-4 gap-1.5" aria-hidden="true">
-        {[0, 1, 2, 3].map((i) => (
+      <div className={`grid gap-1.5 ${totalSteps === 4 ? "grid-cols-4" : "grid-cols-3"}`} aria-hidden="true">
+        {Array.from({ length: totalSteps }, (_, i) => i).map((i) => (
           <span key={i} className={`h-[5px] rounded-full ${i <= step ? "bg-purple" : "bg-line"}`} />
         ))}
       </div>
@@ -259,12 +311,23 @@ export function ApplyForm() {
       )}
 
       <div className="mt-2">
-        {step < 3 && (
+        {(step < 2 || (step === 2 && paymentsOn)) && (
           <button type="button" onClick={goNext} className={`${btnPrimary} w-full`}>
             {step === 2 ? "Continue to payment" : "Continue"}
           </button>
         )}
-        {step === 3 && feesReady && (
+        {step === 2 && !paymentsOn && (
+          <div className="flex flex-col gap-2.5">
+            <button type="button" onClick={() => send("whatsapp")} className={`${btnWhatsApp} w-full`}>
+              Send my application on WhatsApp
+            </button>
+            <button type="button" onClick={() => send("email")} className={`${btnOutline} w-full`}>
+              Send by email instead
+            </button>
+            <p className="text-center text-[13px] text-muted">We’ll reply with the fee and how to start.</p>
+          </div>
+        )}
+        {step === 3 && paymentsOn && (
           <button type="button" onClick={pay} disabled={paying} className={`${btnPrimary} w-full`}>
             {paying ? "Opening secure checkout…" : `Pay ${formatNaira(amountToday!)} securely`}
           </button>

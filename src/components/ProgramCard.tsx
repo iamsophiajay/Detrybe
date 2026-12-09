@@ -16,10 +16,10 @@ export function ProgramCard({ program, withImage = false }: { program: Program; 
         <span className={`${chip} self-start ${tint}`}>{program.category}</span>
         <h3 className="text-lg text-ink md:text-xl">{program.name}</h3>
         <p className="text-sm text-muted">
-          {program.duration} · {program.format} · Next cohort {program.nextCohort}
+          {program.duration} · {program.format} · {program.nextCohort}
         </p>
         <div className="mt-auto flex items-center justify-between pt-2">
-          <span className="font-semibold text-plum">{program.fee ? formatNaira(program.fee) : "Fee coming soon"}</span>
+          <span className="font-semibold text-plum">{program.fee ? formatNaira(program.fee) : "Ask us for the fee"}</span>
           <Link href={`/programs/${program.slug}`} className="text-[15px] font-semibold text-purple hover:text-plum">
             View program <span aria-hidden="true">→</span>
             <span className="sr-only">: {program.name}</span>

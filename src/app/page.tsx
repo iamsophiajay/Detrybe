@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CircleIcon, NetworkPattern, PeopleIcon, ScreenIcon } from "@/components/icons";
-import { NewsletterForm } from "@/components/NewsletterForm";
-import { ProgramCard } from "@/components/ProgramCard";
+import { ProgramFeature } from "@/components/ProgramFeature";
 import { QuoteCard } from "@/components/QuoteCard";
-import { btnOutline, btnPrimary, card, chip, container } from "@/components/ui";
+import { btnOutline, btnPrimary, btnWhatsApp, card, chip, container } from "@/components/ui";
 import { programs } from "@/content/programs";
-import { site } from "@/content/site";
+import { site, whatsappLink } from "@/content/site";
 import { stories } from "@/content/stories";
 import { values } from "@/content/values";
 import hero from "../../public/images/hero-laptop.jpg";
@@ -20,10 +19,10 @@ const offers = [
 
 
 const steps = [
-  { title: "Choose a program", text: "Compare length, format and fee." },
-  { title: "Apply in minutes", text: "A short form, CV optional." },
-  { title: "Pay a deposit or in full", text: "Card, bank transfer or USSD." },
-  { title: "Join the tribe", text: "Onboarding and community from day one." },
+  { title: "Choose a program", text: "See what you’ll learn and when classes run." },
+  { title: "Apply in minutes", text: "A short form, CV link optional." },
+  { title: "We confirm your place", text: "We reply on WhatsApp or email with next steps." },
+  { title: "Start right away", text: "No waiting for a start date: begin when you register." },
 ];
 
 export default function HomePage() {
@@ -49,10 +48,10 @@ export default function HomePage() {
                 View programs
               </Link>
             </div>
-            <p className="flex items-center gap-2.5 text-sm text-muted md:text-base">
+            <a href={site.instagramUrl} className="flex items-center gap-2.5 self-start text-sm text-muted hover:text-purple md:text-base">
               <span className="size-2 rounded-full bg-sky md:size-2.5" aria-hidden="true" />
-              Join a community of {site.instagramFollowers} on Instagram
-            </p>
+              Join our community on Instagram {site.instagramHandle}
+            </a>
           </div>
           <div className="relative hidden flex-[1_1_420px] md:block">
             <Image src={hero} alt="Three young women smiling at a laptop" className="h-[420px] w-full rounded-3xl object-cover" preload sizes="(min-width: 768px) 50vw, 100vw" />
@@ -86,16 +85,16 @@ export default function HomePage() {
       <section className="bg-mist">
         <div className={`${container} flex flex-col gap-4 py-10 md:gap-8 md:py-[72px]`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-[22px] md:text-[38px]">Programs</h2>
-            <Link href="/programs" className="font-semibold text-purple hover:text-plum md:text-[17px]">
-              See all programs <span aria-hidden="true">→</span>
-            </Link>
+            <h2 className="text-[22px] md:text-[38px]">{programs.length > 1 ? "Programs" : "Our program"}</h2>
+            {programs.length > 1 && (
+              <Link href="/programs" className="font-semibold text-purple hover:text-plum md:text-[17px]">
+                See all programs <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
-          <div className="grid gap-4 md:grid-cols-3 md:gap-6">
-            {programs.map((p) => (
-              <ProgramCard key={p.slug} program={p} withImage />
-            ))}
-          </div>
+          {programs.map((p) => (
+            <ProgramFeature key={p.slug} program={p} />
+          ))}
         </div>
       </section>
 
@@ -132,19 +131,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Story */}
+      {/* Story: shows once stories are added in src/content/stories.ts */}
+      {stories[0] && (
       <section className={`${container} flex flex-wrap items-center gap-8 py-12 md:gap-12 md:py-20`}>
         <Image src={mentoring} alt="Women in a mentoring session" className="hidden h-[340px] min-w-0 flex-[1_1_380px] rounded-3xl object-cover md:block" sizes="50vw" />
         <div className="flex flex-[1_1_420px] flex-col gap-4">
           <h2 className="text-[22px] md:text-[38px]">From silence to voice</h2>
-          {stories[0] && <QuoteCard story={stories[0]} large />}
+          <QuoteCard story={stories[0]} large />
           <Link href="/stories" className="font-semibold text-purple hover:text-plum md:text-[17px]">
             Read more success stories <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
+      )}
 
-      {/* Partner + newsletter */}
+      {/* Partner + join */}
       <section className="bg-mist">
         <div className={`${container} flex flex-wrap gap-6 py-12 md:py-16`}>
           <div className={`${card} flex flex-[1_1_420px] flex-col gap-3 rounded-[20px] p-6 md:p-8`}>
@@ -156,8 +157,15 @@ export default function HomePage() {
           </div>
           <div className={`${card} flex flex-[1_1_420px] flex-col gap-3 rounded-[20px] p-6 md:p-8`}>
             <h2 className="text-[22px] md:text-[26px]">Join the tribe</h2>
-            <p className="leading-relaxed text-muted">Tips, open cohorts and events, straight to your inbox.</p>
-            <NewsletterForm />
+            <p className="leading-relaxed text-muted">Tips, new classes and events. Follow us on Instagram or chat with us on WhatsApp.</p>
+            <div className="flex flex-wrap gap-2.5">
+              <a href={site.instagramUrl} className={btnOutline}>
+                Follow {site.instagramHandle}
+              </a>
+              <a href={whatsappLink()} className={btnWhatsApp}>
+                Chat on WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -1,52 +1,36 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { btnPrimary, fieldInput, fieldLabel } from "@/components/ui";
+import { useRef, useState } from "react";
+import { btnOutline, btnWhatsApp, fieldInput, fieldLabel } from "@/components/ui";
+import { mailtoLink, whatsappLink } from "@/content/site";
 
+// Builds the message and opens WhatsApp or the visitor's email app.
+// (Switch to the /api/contact route once an email service is set up.)
 export function ContactForm() {
   const params = useSearchParams();
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const formRef = useRef<HTMLFormElement>(null);
   const [error, setError] = useState("");
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    setStatus("sending");
+  function send(via: "whatsapp" | "email") {
+    const form = formRef.current;
+    if (!form || !form.reportValidity()) return;
+    const d = new FormData(form);
+    const name = String(d.get("name"));
+    const who = String(d.get("who"));
+    const message = String(d.get("message"));
+    if (message.trim().length < 2) return setError("Write a message first.");
     setError("");
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
-    }).catch(() => null);
-    if (res?.ok) {
-      setStatus("done");
-      form.reset();
-    } else {
-      const data = res ? await res.json().catch(() => ({})) : {};
-      setStatus("error");
-      setError(data.error ?? "Your message didn’t send. Please try again or reach us on WhatsApp.");
-    }
-  }
-
-  if (status === "done") {
-    return (
-      <div role="status" className="rounded-2xl bg-tint p-6">
-        <p className="text-lg font-semibold text-plum">Thanks, your message is on its way.</p>
-        <p className="mt-1 text-muted">We’ll get back to you soon.</p>
-      </div>
-    );
+    const text = `Hi De’trybe, I’m ${name} (${who.toLowerCase()}).\n\n${message}`;
+    const url = via === "whatsapp" ? whatsappLink(text) : mailtoLink(`Website message from ${name}`, text);
+    window.open(url, "_blank", "noopener");
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-3">
+    <form ref={formRef} onSubmit={(e) => { e.preventDefault(); send("whatsapp"); }} className="flex flex-col gap-3">
       <div>
         <label htmlFor="c-name" className={fieldLabel}>Your name</label>
         <input id="c-name" name="name" required autoComplete="name" className={fieldInput} />
-      </div>
-      <div>
-        <label htmlFor="c-email" className={fieldLabel}>Email</label>
-        <input id="c-email" name="email" type="email" required autoComplete="email" className={fieldInput} />
       </div>
       <div>
         <label htmlFor="c-who" className={fieldLabel}>I am…</label>
@@ -60,10 +44,11 @@ export function ContactForm() {
         <label htmlFor="c-msg" className={fieldLabel}>Message</label>
         <textarea id="c-msg" name="message" required rows={4} className={`${fieldInput} h-auto py-2.5`} />
       </div>
-      {/* Hidden from people; bots that fill it get ignored */}
-      <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <button type="submit" disabled={status === "sending"} className={btnPrimary}>
-        {status === "sending" ? "Sending…" : "Send message"}
+      <button type="submit" className={btnWhatsApp}>
+        Send on WhatsApp
+      </button>
+      <button type="button" onClick={() => send("email")} className={btnOutline}>
+        Send by email
       </button>
       {error && <p role="alert" className="text-sm text-blush-ink">{error}</p>}
     </form>
