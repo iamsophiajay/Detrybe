@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Brand tokens, from the De'trybe brand guideline and the approved wireframes */
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --color-plum: #3c096b; /* main brand colour, buttons, dark sections */
+  --color-purple: #5536a0; /* links, selected states */
+  --color-periwinkle: #6666cc;
+  --color-lavender: #ccccff;
+  --color-tint: #f1eeff; /* soft purple panels */
+  --color-mist: #f6f4fb; /* page section background */
+  --color-chip: #e9e6ff;
+  --color-line: #e6e0f3;
+  --color-field: #cfc7e6;
+  --color-ink: #1e1530; /* body text */
+  --color-muted: #5e5670; /* secondary text */
+  --color-night: #1a0533; /* footer */
+  --color-sky: #00ccff;
+  --color-sky-tint: #d9f7ff;
+  --color-sky-ink: #00657f;
+  --color-blush: #ffd5ed;
+  --color-blush-ink: #8a1452;
+  --color-whatsapp: #1f8f4e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-plum);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 2px;
+  }
+}
