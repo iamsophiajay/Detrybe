@@ -21,7 +21,7 @@ export const applicationSchema = z.object({
   cvLink: z.union([z.literal(""), z.string().trim().url("Enter a full link, starting with https://")]),
   agreeTerms: z.literal(true, { message: "Please agree to continue" }),
   marketingOptIn: z.boolean(),
-  plan: z.enum(["deposit", "full"]),
+  plan: z.enum(["general", "personal"], { message: "Choose a coaching option" }),
 });
 
 export type Application = z.infer<typeof applicationSchema>;

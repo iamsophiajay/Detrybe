@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ArrowLeft, CheckIcon, LockIcon } from "@/components/icons";
 import { btnOutline, btnPrimary, btnWhatsApp, card, fieldInput, fieldLabel } from "@/components/ui";
 import { ageRanges, applicationSchema, levels, type Application } from "@/lib/application";
-import { getProgram, programs } from "@/content/programs";
+import { coachingPlans, getProgram, programs, type CoachingPlan } from "@/content/programs";
 import { formatNaira, mailtoLink, site, whatsappLink } from "@/content/site";
 
 type Form = Omit<Application, "agreeTerms" | "ageRange" | "level"> & {
@@ -16,12 +16,12 @@ type Form = Omit<Application, "agreeTerms" | "ageRange" | "level"> & {
 };
 
 const stepFields: (keyof Form)[][] = [
-  ["programSlug", "fullName", "email", "phone", "country", "ageRange"],
+  ["programSlug", "plan", "fullName", "email", "phone", "country", "ageRange"],
   ["level", "reason", "cvLink"],
   ["agreeTerms"],
-  ["plan"],
+  [],
 ];
-const stepTitles = ["Tell us about you", "Where are you starting?", "Check your details", "How would you like to pay?"];
+const stepTitles = ["Tell us about you", "Where are you starting?", "Check your details", "Pay securely"];
 
 export function ApplyForm() {
   const params = useSearchParams();
@@ -44,7 +44,7 @@ export function ApplyForm() {
     cvLink: "",
     agreeTerms: false,
     marketingOptIn: false,
-    plan: "deposit",
+    plan: "general",
   });
 
   const program = getProgram(form.programSlug);
@@ -92,14 +92,14 @@ export function ApplyForm() {
     setSubmitError(data.error ?? "We couldn’t start the payment. Please check your connection and try again.");
   }
 
-  const amountToday = program ? (form.plan === "full" ? program.fee : program.deposit) : null;
-  const feesReady = Boolean(program?.fee && program?.deposit);
+  const amountToday = program ? program.prices[form.plan] : null;
   // Until Paystack is switched on, applications are sent by WhatsApp or email.
-  const paymentsOn = site.paymentsEnabled && feesReady;
+  const paymentsOn = site.paymentsEnabled;
   const totalSteps = paymentsOn ? 4 : 3;
 
   const summary = [
     `New application: ${program?.name ?? ""}`,
+    `Coaching: ${coachingPlans[form.plan].label}${amountToday ? ` (${formatNaira(amountToday)})` : ""}`,
     "",
     `Name: ${form.fullName}`,
     `Email: ${form.email}`,
@@ -129,7 +129,7 @@ export function ApplyForm() {
         </div>
         <h1 className="text-[26px] leading-tight text-white">Almost done, {form.fullName.split(" ")[0]}!</h1>
         <p className="leading-relaxed text-[#E2DCF5]">
-          Press <strong>send</strong> in the message that opened. We’ll reply with your fee and how to start. You start as soon as you register.
+          Press <strong>send</strong> in the message that opened. We’ll reply with how to pay and start. You start as soon as you register.
         </p>
         <div className="mt-2 flex w-full flex-col gap-2.5">
           <a href={whatsappLink(summary)} target="_blank" rel="noopener" className={btnWhatsApp}>
@@ -193,6 +193,21 @@ export function ApplyForm() {
               </select>
             </Field>
           )}
+          {program && (
+            <fieldset className="flex flex-col gap-2">
+              <legend className={fieldLabel}>Coaching option</legend>
+              {(Object.keys(coachingPlans) as CoachingPlan[]).map((plan) => (
+                <PlanOption
+                  key={plan}
+                  checked={form.plan === plan}
+                  onChange={() => set("plan", plan)}
+                  title={coachingPlans[plan].label}
+                  amount={formatNaira(program.prices[plan])}
+                  note={coachingPlans[plan].note}
+                />
+              ))}
+            </fieldset>
+          )}
           <Field label="Full name" id="fullName" error={errors.fullName}>
             <input id="fullName" autoComplete="name" placeholder="First and last name" value={form.fullName} onChange={(e) => set("fullName", e.target.value)} className={fieldInput} />
           </Field>
@@ -247,6 +262,7 @@ export function ApplyForm() {
           <dl className={`${card} flex flex-col gap-2.5 p-3.5 text-[15px]`}>
             {[
               ["Program", program?.name ?? "—"],
+              ["Coaching", `${coachingPlans[form.plan].label}${amountToday ? ` · ${formatNaira(amountToday)}` : ""}`],
               ["Name", form.fullName],
               ["Email", form.email],
               ["WhatsApp", form.phone],
@@ -277,29 +293,19 @@ export function ApplyForm() {
 
       {step === 3 && (
         <div className="flex flex-col gap-3">
-          {feesReady && program ? (
+          {program && amountToday && (
             <>
-              <fieldset className="flex flex-col gap-3">
-                <legend className="sr-only">Payment option</legend>
-                <PlanOption checked={form.plan === "deposit"} onChange={() => set("plan", "deposit")} title="Pay a deposit" amount={formatNaira(program.deposit!)} note={`Pay the rest before ${program.balanceDue}`} />
-                <PlanOption checked={form.plan === "full"} onChange={() => set("plan", "full")} title="Pay in full" amount={formatNaira(program.fee!)} note="Nothing more to pay later" />
-              </fieldset>
-              <div className="flex justify-between border-t border-dashed border-field pt-3">
-                <span>Due today</span>
-                <span className="text-xl font-semibold text-plum">{formatNaira(amountToday!)}</span>
+              <div className="flex justify-between gap-3 rounded-[14px] border-2 border-purple bg-tint p-3.5">
+                <span>
+                  <span className="block font-semibold">{coachingPlans[form.plan].label}</span>
+                  <span className="text-sm text-muted">{program.name}</span>
+                </span>
+                <span className="font-semibold text-plum">{formatNaira(amountToday)}</span>
               </div>
               <p className="flex items-center gap-2 text-[13px] text-muted">
                 <LockIcon /> Secure checkout by Paystack: card, bank transfer or USSD
               </p>
             </>
-          ) : (
-            <div className="rounded-2xl bg-tint p-4">
-              <p className="font-semibold text-plum">Fees for this program aren’t published yet.</p>
-              <p className="mt-1 text-sm text-muted">Message us and we’ll help you finish your application.</p>
-              <a href={whatsappLink(`Hi De’trybe, I’d like to apply for ${program?.name ?? "a program"}.`)} className={`${btnWhatsApp} mt-3 h-11 w-full`}>
-                Message us on WhatsApp
-              </a>
-            </div>
           )}
         </div>
       )}
@@ -324,10 +330,10 @@ export function ApplyForm() {
             <button type="button" onClick={() => send("email")} className={`${btnOutline} w-full`}>
               Send by email instead
             </button>
-            <p className="text-center text-[13px] text-muted">We’ll reply with the fee and how to start.</p>
+            <p className="text-center text-[13px] text-muted">We’ll reply with how to pay and start.</p>
           </div>
         )}
-        {step === 3 && paymentsOn && (
+        {step === 3 && paymentsOn && amountToday && (
           <button type="button" onClick={pay} disabled={paying} className={`${btnPrimary} w-full`}>
             {paying ? "Opening secure checkout…" : `Pay ${formatNaira(amountToday!)} securely`}
           </button>
