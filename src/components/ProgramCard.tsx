@@ -12,7 +12,7 @@ export function ProgramCard({ program }: { program: Program }) {
       <h3 className="text-xl leading-snug md:text-[22px]">{program.name}</h3>
       <p className="text-[15px] leading-relaxed text-[#3E3650]">{program.summary}</p>
       <p className="text-sm text-muted">
-        {program.duration} · {program.format} · {program.schedule}
+        {program.format} · {program.schedule}
       </p>
       <ul className="flex flex-col gap-1.5 border-t border-line pt-3">
         {program.modules.map((m) => (

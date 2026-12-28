@@ -7,7 +7,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Are classes online?",
-    a: "Yes. Every program runs fully online on Fridays, Saturdays and Sundays for 8 weeks.",
+    a: "Yes. Every program runs fully online on Fridays, Saturdays and Sundays.",
   },
   { q: "When can I start?", a: "As soon as you register. There’s no fixed start date." },
   {
