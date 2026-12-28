@@ -42,6 +42,7 @@ export const videos: { name: string; label: string; src: string; poster: string 
   { name: "Precious Abengowe", label: "Cohort 2", src: "/videos/precious-abengowe.mp4", poster: "/videos/precious-abengowe.jpg" },
   { name: "Amaka Ikwaneme", label: "Master VA student", src: "/videos/amaka-ikwaneme.mp4", poster: "/videos/amaka-ikwaneme.jpg" },
   { name: "Peter Mary", label: "Master VA student", src: "/videos/peter-mary.mp4", poster: "/videos/peter-mary.jpg" },
+  { name: "Master VA student", label: "Student review", src: "/videos/student-testimonial-4.mp4", poster: "/videos/student-testimonial-4.jpg" },
 ];
 
 /**

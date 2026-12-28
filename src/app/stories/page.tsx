@@ -21,7 +21,7 @@ export default function StoriesPage() {
       {videos.length > 0 && (
         <section className={`${container} flex flex-col gap-4 py-8 md:gap-6 md:py-14`}>
           <h2 className="text-[22px] md:text-[32px]">In their own words</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {videos.map((v) => (
               <figure key={v.src} className={`${card} overflow-hidden`}>
                 <video
