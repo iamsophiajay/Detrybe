@@ -29,7 +29,6 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
   if (!program) notFound();
 
   const facts = [
-    ["Duration", program.duration],
     ["Classes", program.schedule],
     ["Format", program.format],
     ["Start", program.start],
@@ -111,7 +110,7 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
       {/* Pinned apply bar on phones */}
       <div className="fixed inset-x-0 bottom-0 z-20 flex items-center gap-3 border-t border-[#EEE9F7] bg-white px-4 py-3 pr-20 md:hidden">
         <div className="flex-1">
-          <p className="text-xs text-muted">{program.duration} · {program.format}</p>
+          <p className="text-xs text-muted">{program.format} · {program.schedule}</p>
           <p className="font-semibold text-plum">From {formatNaira(program.prices.general)}</p>
         </div>
         <Link href={`/apply?program=${program.slug}`} className={btnPrimary}>

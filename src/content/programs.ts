@@ -16,7 +16,6 @@ export type Program = {
   tutor: string;
   category: ProgramCategory;
   summary: string;
-  duration: string;
   schedule: string;
   format: string;
   start: string;
@@ -28,7 +27,6 @@ export type Program = {
 const shared = {
   tutor: "Dera",
   category: "Digital skills" as const,
-  duration: "8 weeks",
   schedule: "Fridays, Saturdays and Sundays",
   format: "Online",
   start: "Start when you register",
@@ -117,6 +115,6 @@ export const categoryStyle: Record<ProgramCategory, string> = {
 /** Program-page questions shared by all three parts. */
 export const programFaqs = [
   { q: "Do I need experience?", a: "No. You can start from the basics; your coach will guide you." },
-  { q: "When does it start?", a: "As soon as you register. Classes run online every Friday, Saturday and Sunday for 8 weeks." },
+  { q: "When does it start?", a: "As soon as you register. Classes run online every Friday, Saturday and Sunday." },
   { q: "What’s the difference between general and personal coaching?", a: "General coaching (₦30,000) is learning with the group. Personal coaching (₦45,000) adds one-on-one support from your coach." },
 ];
